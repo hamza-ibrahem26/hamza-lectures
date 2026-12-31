@@ -1,0 +1,39 @@
+public class Lecture5_CircularLinkedList {
+    static class Node {
+        int data;
+        Node next;
+        Node(int data) { this.data = data; }
+    }
+
+    Node head, tail;
+
+    public void insert(int data) {
+        Node newNode = new Node(data);
+        if (head == null) {
+            head = tail = newNode;
+            newNode.next = head;
+            return;
+        }
+        tail.next = newNode;
+        tail = newNode;
+        tail.next = head;
+    }
+
+    public void traverse() {
+        if (head == null) return;
+        Node curr = head;
+        do {
+            System.out.print(curr.data + " -> ");
+            curr = curr.next;
+        } while (curr != head);
+        System.out.println("(back to HEAD)");
+    }
+
+    public static void main(String[] args) {
+        Lecture5_CircularLinkedList cll = new Lecture5_CircularLinkedList();
+        cll.insert(3);
+        cll.insert(5);
+        cll.insert(9);
+        cll.traverse();
+    }
+}

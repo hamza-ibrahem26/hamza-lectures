@@ -1,0 +1,52 @@
+import java.util.Arrays;
+
+public class Lecture2_Arrays {
+    public static int linearSearch(int[] arr, int target) {
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == target) return i;
+        }
+        return -1;
+    }
+
+    public static int binarySearch(int[] sortedArr, int target) {
+        int left = 0, right = sortedArr.length - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (sortedArr[mid] == target) return mid;
+            if (sortedArr[mid] < target) left = mid + 1;
+            else right = mid - 1;
+        }
+        return -1;
+    }
+
+    public static int[] insertAt(int[] arr, int index, int value) {
+        int[] res = new int[arr.length + 1];
+        for (int i = 0; i < index; i++) res[i] = arr[i];
+        res[index] = value;
+        for (int i = index; i < arr.length; i++) res[i + 1] = arr[i];
+        return res;
+    }
+
+    public static int[] deleteAt(int[] arr, int index) {
+        int[] res = new int[arr.length - 1];
+        for (int i = 0; i < index; i++) res[i] = arr[i];
+        for (int i = index + 1; i < arr.length; i++) res[i - 1] = arr[i];
+        return res;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 30, 40};
+        System.out.println("Traversal: " + Arrays.toString(arr));
+
+        arr = insertAt(arr, 2, 25);
+        System.out.println("After insert: " + Arrays.toString(arr));
+
+        arr = deleteAt(arr, 1);
+        System.out.println("After delete: " + Arrays.toString(arr));
+
+        System.out.println("Linear Search (30): " + linearSearch(arr, 30));
+
+        int[] sorted = {2, 5, 8, 12, 16, 23, 38, 56};
+        System.out.println("Binary Search (23): " + binarySearch(sorted, 23));
+    }
+}

@@ -1,0 +1,59 @@
+public class Lecture4_DoublyLinkedList {
+    static class Node {
+        int data;
+        Node prev, next;
+        Node(int data) { this.data = data; }
+    }
+
+    Node head, tail;
+
+    public void insertEnd(int data) {
+        Node newNode = new Node(data);
+        if (head == null) {
+            head = tail = newNode;
+            return;
+        }
+        tail.next = newNode;
+        newNode.prev = tail;
+        tail = newNode;
+    }
+
+    public void delete(int key) {
+        Node curr = head;
+        while (curr != null && curr.data != key) curr = curr.next;
+        if (curr == null) return;
+        if (curr.prev != null) curr.prev.next = curr.next;
+        else head = curr.next;
+        if (curr.next != null) curr.next.prev = curr.prev;
+        else tail = curr.prev;
+    }
+
+    public void traverseForward() {
+        Node curr = head;
+        while (curr != null) {
+            System.out.print(curr.data + " <-> ");
+            curr = curr.next;
+        }
+        System.out.println("NULL");
+    }
+
+    public void traverseBackward() {
+        Node curr = tail;
+        while (curr != null) {
+            System.out.print(curr.data + " <-> ");
+            curr = curr.prev;
+        }
+        System.out.println("NULL");
+    }
+
+    public static void main(String[] args) {
+        Lecture4_DoublyLinkedList dll = new Lecture4_DoublyLinkedList();
+        dll.insertEnd(10);
+        dll.insertEnd(20);
+        dll.insertEnd(30);
+        dll.traverseForward();
+        dll.traverseBackward();
+        dll.delete(20);
+        dll.traverseForward();
+    }
+}

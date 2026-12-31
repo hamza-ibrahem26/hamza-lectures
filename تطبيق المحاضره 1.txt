@@ -1,0 +1,32 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Stack;
+
+public class Lecture1_Intro {
+    public static void main(String[] args) {
+        // Linear structures examples
+        ArrayList<String> arrayExample = new ArrayList<>();
+        arrayExample.add("Array");
+
+        LinkedList<String> linkedListExample = new LinkedList<>();
+        linkedListExample.add("Linked List");
+
+        Stack<String> stackExample = new Stack<>();
+        stackExample.push("Stack");
+
+        Queue<String> queueExample = new LinkedList<>();
+        queueExample.add("Queue");
+
+        // Non-linear structure example (Hash Table)
+        HashMap<Integer, String> hashTableExample = new HashMap<>();
+        hashTableExample.put(1, "Hash Table");
+
+        System.out.println("Array: " + arrayExample);
+        System.out.println("LinkedList: " + linkedListExample);
+        System.out.println("Stack: " + stackExample);
+        System.out.println("Queue: " + queueExample);
+        System.out.println("HashTable: " + hashTableExample);
+    }
+}

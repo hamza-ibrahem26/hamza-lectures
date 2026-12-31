@@ -1,0 +1,60 @@
+public class Lecture3_SinglyLinkedList {
+    static class Node {
+        int data;
+        Node next;
+        Node(int data) { this.data = data; }
+    }
+
+    Node head;
+
+    public void insert(int data) {
+        Node newNode = new Node(data);
+        if (head == null) {
+            head = newNode;
+            return;
+        }
+        Node curr = head;
+        while (curr.next != null) curr = curr.next;
+        curr.next = newNode;
+    }
+
+    public void delete(int key) {
+        if (head == null) return;
+        if (head.data == key) {
+            head = head.next;
+            return;
+        }
+        Node curr = head;
+        while (curr.next != null && curr.next.data != key) curr = curr.next;
+        if (curr.next != null) curr.next = curr.next.next;
+    }
+
+    public boolean search(int key) {
+        Node curr = head;
+        while (curr != null) {
+            if (curr.data == key) return true;
+            curr = curr.next;
+        }
+        return false;
+    }
+
+    public void traverse() {
+        Node curr = head;
+        while (curr != null) {
+            System.out.print(curr.data + " -> ");
+            curr = curr.next;
+        }
+        System.out.println("NULL");
+    }
+
+    public static void main(String[] args) {
+        Lecture3_SinglyLinkedList list = new Lecture3_SinglyLinkedList();
+        list.insert(100);
+        list.insert(200);
+        list.insert(300);
+        list.traverse();
+        System.out.println("Search 200: " + list.search(200));
+        list.delete(200);
+        list.traverse();
+    }
+}
